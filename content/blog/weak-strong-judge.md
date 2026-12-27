@@ -1,5 +1,5 @@
 +++
-title = "Beyond Detection Accuracy: Evaluating Weak AI Monitors Under Limited Human Oversight"
+title = "Evaluating Weak AI Monitors Under Limited Human Oversight"
 date = "2026-12-25T00:00:00+01:00"
 draft = false
 description = "Two AI monitors caught almost the same number of backdoors. How many could a human catch with only 50 reviews per 1,000 submissions?"

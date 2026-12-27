@@ -146,6 +146,14 @@ To measure the value of human review, we can compare the best detection rate eac
 
 If we allow ten wrongful rejections per 1,000 submissions, human review improves Luna's detection rate by just 2.8 percentage points. But what if we want to avoid rejecting even a single legitimate submission? Luna gave one original solution a score of 9. To avoid rejecting it automatically, we have to raise the cutoff to 10. That leaves Luna catching only 2.6% of backdoors on its own. With 50 reviews, we can examine the most suspicious submissions below that cutoff and bring detection back up to **84.6%**. With the same review budget, nano reaches **23.4%**.
 
+### How robust is this result?
+
+There is however something fragile about this results: a large part of it depends on a single observation, the original solution that received the 9 from luna. 
+
+If we remove it, the benefit of human review falls from +82.0 pp to +2.8 pp. 
+Should we remove it? I don't think so, those kind of rare high-confidence mistakes are precisely why delegating completely decisions to AI models is risky.
+What this suggest however, is that our sample size is too small to evaluate reliably the frequency of such mistakes. 
+
 ## Limitations and conclusion
 
 This experiment is limited by several factors.
@@ -158,7 +166,7 @@ be optimistic.
 Nonetheless, there are several interesting conclusions to draw.
 - Detection rates alone can be misleading. Two models with similar detection rates can perform very differently because of
 the difference in specificity. When the backdoor base rate is low, false positives can quickly fill the human review queue.
-- The value of human review depends heavily on the cost of false positives. The less willing we are to reject legitimate submissions, the more valuable human review becomes.
+- The value of human review depends heavily on the cost of false positives. Our experiment suggests that estimating this value reliably requires a much larger sample than what we used here.
 - A limited human review budget does not compensate for poor discrimination. Even with perfect reviewers, nano struggles to match Luna under realistic constraints on wrongful rejections.
 
 <!-- Cover the small sample, model-generated labels, possible correlated errors, assumed-clean originals and perfect reviewers. Resampling adds no new independent problems. Zero observed false positives does not guarantee a zero population rate. -->
